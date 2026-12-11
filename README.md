@@ -1,42 +1,43 @@
 <div align="center">
 
-<!-- Animated Logo -->
-<img src="src/renderer/assets/logo.svg" width="140" alt="HexForge Logo" />
+<img src="src/renderer/assets/logo.svg" width="150" alt="HexForge Logo" />
+
+<br/>
+<br/>
+
+# ⬡ HexForge
+
+**Next-Generation Web Application Penetration Testing Suite**
 
 <br/>
 
-# HexForge
-
-### Web Application Penetration Testing Suite
-
-<p align="center">
-  <a href="#features"><img src="https://img.shields.io/badge/40%2B-Security_Tools-00d4ff?style=for-the-badge&labelColor=0d1117" alt="40+ Tools" /></a>
-  <a href="#-getting-started"><img src="https://img.shields.io/badge/Cross_Platform-Windows%20|%20macOS%20|%20Linux-7c3aed?style=for-the-badge&labelColor=0d1117" alt="Cross Platform" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f43f5e?style=for-the-badge&labelColor=0d1117" alt="MIT License" /></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron&logoColor=white" alt="Electron" />
-  <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/SQLite-WAL-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind" />
-</p>
+[![Security Tools](https://img.shields.io/badge/40%2B-Security_Tools-00d4ff?style=for-the-badge&labelColor=0d1117)](https://github.com/sahachamod/Hexforge)
+[![AI Powered](https://img.shields.io/badge/AI-Powered-7c3aed?style=for-the-badge&labelColor=0d1117)](https://github.com/sahachamod/Hexforge)
+[![Cross Platform](https://img.shields.io/badge/Windows%20|%20macOS%20|%20Linux-f43f5e?style=for-the-badge&labelColor=0d1117)](https://github.com/sahachamod/Hexforge)
+[![MIT License](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge&labelColor=0d1117)](LICENSE)
 
 <br/>
 
-<p align="center">
-  <picture>
-    <img src="screenshots/hexforge-app.png" width="700" alt="HexForge Dashboard" style="border-radius: 12px;" />
-  </picture>
+<p>
+  <img src="https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron&logoColor=white" />
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=white" />
+  <img src="https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript&logoColor=white" />
+  <img src="https://img.shields.io/badge/SQLite-WAL-003B57?style=flat-square&logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Tailwind-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" />
+  <img src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white" />
+  <img src="https://img.shields.io/badge/32K+-Lines_of_Code-orange?style=flat-square" />
 </p>
 
 <br/>
 
-<p align="center">
-  <b>A standalone, offline-first desktop application for professional web security testing.</b><br/>
-  <sub>No cloud backend. No external APIs. No subscriptions. Everything runs locally.</sub>
-</p>
+<img src="screenshots/hexforge-app.png" width="750" alt="HexForge Dashboard" />
+
+<br/>
+<br/>
+
+**Standalone. Offline-first. No cloud. No subscriptions. Everything runs on your machine.**
+
+<sub>32,000+ lines of TypeScript · 20 backend engines · 93 source files · 38 tool pages</sub>
 
 </div>
 
@@ -46,37 +47,100 @@
 
 <br/>
 
-## Why HexForge?
-
-```
- You shouldn't need a cloud subscription to test your own applications.
-```
-
-HexForge is a complete penetration testing environment that runs entirely on your machine. Intercept traffic, fuzz endpoints, scan for vulnerabilities, and generate reports — all without sending a single byte to third-party servers.
-
-<br/>
-
-## Features
+## ⚡ Quick Install
 
 <table>
 <tr>
 <td width="50%">
 
-### Proxy & Interception
-- **HTTP/HTTPS Proxy** — Intercept, inspect, modify, and forward traffic with full TLS interception
-- **WebSocket Proxy** — Real-time WebSocket message capture and manipulation
-- **Match & Replace** — Automatic request/response modification rules
-- **Proxy Chaining** — Route traffic through upstream proxies
-- **TLS Certificate Management** — Auto-generated CA with one-click browser install
+### 🐧 Linux (one command)
+```bash
+curl -fsSL https://raw.githubusercontent.com/sahachamod/Hexforge/main/install.sh | sudo bash
+```
 
 </td>
 <td width="50%">
 
-### Testing & Fuzzing
-- **Repeater** — Manual request editor with tabs, history, and collections
-- **Intruder** — Automated payload attacks (Sniper, Battering Ram, Pitchfork, Cluster Bomb)
-- **Scanner** — Passive + active vulnerability detection with configurable rule engine
-- **Crawler** — Automatic site crawling and endpoint discovery
+### 🪟 Windows (PowerShell as Admin)
+```powershell
+Set-ExecutionPolicy Bypass -Scope Process
+irm https://raw.githubusercontent.com/sahachamod/Hexforge/main/install.ps1 | iex
+```
+
+</td>
+</tr>
+</table>
+
+### Manual Install (all platforms)
+
+```bash
+git clone https://github.com/sahachamod/Hexforge.git
+cd Hexforge
+npm install
+npm run dev        # Development with hot-reload
+npm run package    # Build installer for your platform
+```
+
+<br/>
+
+---
+
+<br/>
+
+## 🧠 AI-First Security Testing
+
+> **HexForge is the first pentest suite that auto-detects and integrates with your local AI tools.**
+
+<table>
+<tr>
+<td width="60">🤖</td>
+<td><b>Auto-Detects 24+ AI Agents</b> — Claude Code, Codex CLI, Gemini CLI, aider, OpenCode, Kilo Code, Copilot, Cline, Continue, Cursor, Windsurf, Goose, Amp, Open Interpreter, and more</td>
+</tr>
+<tr>
+<td>🧪</td>
+<td><b>Auto-Detects Local Models</b> — Ollama, LM Studio, llama.cpp, LocalAI, Jan — lists every model you have downloaded</td>
+</tr>
+<tr>
+<td>🔑</td>
+<td><b>Detects API Keys</b> — Anthropic, OpenAI, Google, Mistral, Groq, Cohere, DeepSeek, xAI, AWS Bedrock, Azure OpenAI</td>
+</tr>
+<tr>
+<td>🧬</td>
+<td><b>AI-Powered Pentesting</b> — AI Chat assistant, automated pentest workflows, intelligent traffic analysis, smart payload generation</td>
+</tr>
+<tr>
+<td>🔌</td>
+<td><b>VS Code Extension Detection</b> — Finds Copilot, Cline, Cody, Codeium, Supermaven, Amazon Q, Claude Code extensions</td>
+</tr>
+</table>
+
+<br/>
+
+---
+
+<br/>
+
+## 🛡️ Features
+
+<table>
+<tr>
+<td width="50%">
+
+### 🔀 Proxy & Interception
+- **HTTP/HTTPS Proxy** — Full TLS MITM interception with dynamic cert generation
+- **WebSocket Proxy** — Real-time message capture and manipulation
+- **Match & Replace** — Auto-modify requests/responses with regex rules
+- **Proxy Chaining** — Route through upstream proxies (Tor, corporate)
+- **TLS Certificate Manager** — Auto-generated CA, one-click browser install
+
+</td>
+<td width="50%">
+
+### ⚔️ Testing & Fuzzing
+- **Repeater** — Manual request editor with tabs, hex view, history
+- **Intruder** — Sniper, Battering Ram, Pitchfork, Cluster Bomb attacks
+- **Scanner** — Passive + active vuln detection with rule engine
+- **JS-Aware Crawler** — Renders SPAs, captures AJAX endpoints, finds hidden forms
 - **API Tester** — REST and GraphQL endpoint testing
 
 </td>
@@ -84,41 +148,43 @@ HexForge is a complete penetration testing environment that runs entirely on you
 <tr>
 <td width="50%">
 
-### AI-Powered Analysis
-- **AI Chat** — Built-in security assistant for analysis guidance
-- **Auto Pentest** — AI-driven automated penetration testing workflows
-- **Traffic Analyzer** — Intelligent pattern recognition in HTTP traffic
+### 🕷️ JS Rendering Engine
+- **Built-in Chromium** — Uses Electron's browser, zero extra download
+- **SPA Support** — Renders React, Vue, Angular apps fully
+- **AJAX Capture** — Intercepts fetch() and XMLHttpRequest calls
+- **Dynamic Discovery** — Scrolls pages, clicks tabs, expands accordions
+- **Hidden Form Detection** — Finds JS-injected forms and CSRF tokens
 
 </td>
 <td width="50%">
 
-### Tools & Utilities
-- **Decoder** — URL, Base64, HTML, Hex, JWT encoding/decoding
-- **Comparer** — Side-by-side request/response diff viewer
+### 🔧 Tools & Utilities
+- **Decoder** — URL, Base64, HTML, Hex, JWT, Unicode
+- **Comparer** — Side-by-side request/response diff
 - **Sequencer** — Token randomness and entropy analysis
-- **DOM Analysis** — Client-side JavaScript and DOM inspection
-- **Clickjacking Tester** — Frame injection vulnerability checker
+- **DOM Analysis** — Client-side JS and DOM inspection
+- **Clickjacking Tester** — Frame injection checker
+- **XSStrike** — Integrated XSS detection engine
 
 </td>
 </tr>
 <tr>
 <td width="50%">
 
-### Vulnerability Management
-- **Findings Dashboard** — Centralized vulnerability tracking with severity classification
-- **Verification Workflow** — Mark findings as verified, false positive, or accepted risk
-- **Remediation Tracking** — Track fix progress across findings
-- **Collaborator** — Out-of-band interaction server for blind vulnerability detection
+### 🐛 Vulnerability Management
+- **Findings Dashboard** — Severity, confidence, verification states
+- **Workflow** — Verified → False Positive → Accepted Risk → Remediated
+- **Collaborator** — Out-of-band server for blind SSRF/XXE/XSS detection
+- **Cheat Sheets** — Built-in XSS, SQLi, payload library
 
 </td>
 <td width="50%">
 
-### Reporting & Research
-- **Report Generator** — Export findings to professional report templates
-- **Cheat Sheets** — Built-in XSS, SQLi, and payload reference library
-- **XSStrike Scanner** — Integrated XSS detection engine
-- **Plugin System** — Extend functionality with custom extensions
-- **Session Analyzer** — Cookie and session token analysis
+### 💾 Session Persistence
+- **Never lose data** — SQLite WAL mode preserves everything on minimize
+- **Smart Resume** — On reopen, shows previous session stats
+- **Choose your path** — Resume where you left off or start fresh
+- **Project Management** — Multiple independent workspaces
 
 </td>
 </tr>
@@ -126,144 +192,198 @@ HexForge is a complete penetration testing environment that runs entirely on you
 
 <br/>
 
-## Architecture
+---
+
+<br/>
+
+## 🏗️ Architecture
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                    Electron Main Process                 │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────┐  │
-│  │  Proxy   │  │ Scanner  │  │ Intruder │  │ Report │  │
-│  │  Engine  │  │  Engine  │  │  Engine  │  │ Engine │  │
-│  └────┬─────┘  └────┬─────┘  └────┬─────┘  └───┬────┘  │
-│       │              │              │             │       │
-│       └──────────────┴──────┬───────┴─────────────┘      │
-│                             │                            │
-│                    ┌────────┴────────┐                   │
-│                    │  SQLite (WAL)   │                   │
-│                    │   better-sqlite3│                   │
-│                    └────────┬────────┘                   │
-│                             │                            │
-├─────────────── IPC Bridge ──┤                            │
-│                             │                            │
-│              ┌──────────────┴──────────────┐             │
-│              │    Renderer Process (React)  │             │
-│              │  ┌────────┐  ┌────────────┐ │             │
-│              │  │Zustand │  │ TanStack   │ │             │
-│              │  │ Store  │  │   Query    │ │             │
-│              │  └────────┘  └────────────┘ │             │
-│              └─────────────────────────────┘             │
-└─────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────┐
+│                      Electron Main Process                       │
+│                                                                  │
+│  ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌───────┐ │
+│  │  Proxy   │ │ Scanner  │ │ Intruder │ │ Crawler  │ │  AI   │ │
+│  │  Engine  │ │  Engine  │ │  Engine  │ │  Engine  │ │Detect │ │
+│  └────┬─────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘ └───┬───┘ │
+│       │             │             │             │           │     │
+│  ┌────┴─────┐ ┌─────┴────┐ ┌─────┴────┐ ┌─────┴─────┐     │    │
+│  │XSStrike │ │Sequencer │ │Collabor. │ │ Browser   │     │    │
+│  │ Engine  │ │ Engine   │ │  Engine  │ │ Renderer  │     │    │
+│  └────┬────┘ └────┬─────┘ └────┬─────┘ └────┬──────┘     │    │
+│       │            │            │             │            │     │
+│       └────────────┴────────────┴──────┬──────┴────────────┘    │
+│                                        │                        │
+│              ┌─────────────────────────┴──────────────────┐     │
+│              │          SQLite (WAL mode)                 │     │
+│              │   Projects · Transactions · Findings       │     │
+│              │   WebSocket · Match/Replace · Sessions     │     │
+│              └─────────────────────────┬─────────────────┘     │
+│                                        │                        │
+├──────────────── Secure IPC Bridge ─────┤                        │
+│                                        │                        │
+│              ┌─────────────────────────┴──────────────────┐     │
+│              │       Renderer Process (React 18)          │     │
+│              │                                            │     │
+│              │  ┌──────────┐  ┌────────────┐  ┌────────┐ │     │
+│              │  │ Zustand  │  │  TanStack  │  │ Monaco │ │     │
+│              │  │  Store   │  │   Query    │  │ Editor │ │     │
+│              │  └──────────┘  └────────────┘  └────────┘ │     │
+│              │                                            │     │
+│              │  38 Tool Pages · Session Restore Dialog    │     │
+│              └───────────────────────────────────────────┘     │
+└──────────────────────────────────────────────────────────────────┘
 ```
 
 <br/>
 
-## Getting Started
-
-### Prerequisites
-
-| Requirement | Version |
-|---|---|
-| Node.js | 20+ |
-| npm | 10+ |
-
-### Install
-
-```bash
-git clone https://github.com/sahachamod/Hexforge.git
-cd Hexforge
-npm install
-```
-
-> If `electron` install scripts are blocked:
-> ```bash
-> npm install-scripts approve electron@33.2.0 better-sqlite3@11.10.0
-> npm install
-> ```
-
-### Development
-
-```bash
-npm run dev
-```
-
-Launches the Electron app with Vite hot-reload for instant feedback.
-
-### Build
-
-```bash
-npm run package          # Build for current platform
-npm run package:linux    # Linux  → AppImage, DEB
-npm run package:win      # Windows → NSIS installer
-npm run package:mac      # macOS  → DMG
-```
+---
 
 <br/>
 
-## Tech Stack
+## 📊 Project Stats
 
 <div align="center">
 
-| Layer | Technology | Purpose |
-|:---:|:---:|:---:|
-| **Desktop** | Electron 33 | Cross-platform runtime |
-| **UI** | React 18 + TypeScript | Component-driven interface |
-| **Styling** | Tailwind CSS 3.4 | Utility-first dark theme |
-| **State** | Zustand + TanStack Query | Reactive state management |
-| **Database** | SQLite (WAL mode) | Persistent local storage |
-| **Build** | Vite via electron-vite | Fast builds + HMR |
-| **Code Editor** | Monaco Editor | In-app request editing |
-| **Packaging** | electron-builder | Native installers |
+| Metric | Count |
+|:---|:---:|
+| Lines of TypeScript | **32,150+** |
+| Source files | **93** |
+| Backend engines | **20** |
+| Tool pages | **38** |
+| IPC channels | **60+** |
+| Scanner rules | **30+** |
+| AI agents detected | **24+** |
+| Cheatsheet payloads | **500+** |
 
 </div>
 
 <br/>
 
-## Security Model
-
-HexForge handles sensitive data by design. The security architecture enforces:
-
-- **Process isolation** — Context isolation and sandbox enabled on all renderer windows
-- **No Node.js in renderer** — Zero Node.js APIs exposed to the browser context
-- **Strict CSP** — Content Security Policy headers on all pages
-- **Scope enforcement** — Active scanning requires explicit target scope configuration
-- **Local-only storage** — Certificate keys stored in user data directory, never in renderer memory
-
-> **Warning:** Active scanning sends test payloads to targets. Only use on systems you are authorized to test.
+---
 
 <br/>
 
-## Project Structure
+## 🔧 Tech Stack
+
+<div align="center">
+
+| Layer | Technology | Purpose |
+|:---:|:---|:---|
+| **Runtime** | Electron 33 | Cross-platform desktop shell |
+| **UI Framework** | React 18 + TypeScript 5.6 | Type-safe component architecture |
+| **Styling** | Tailwind CSS 3.4 | Dark-theme utility-first design |
+| **State** | Zustand + TanStack Query | Reactive state + async data |
+| **Database** | SQLite via better-sqlite3 | WAL mode, zero-config persistence |
+| **Build** | Vite via electron-vite | Sub-second HMR, tree-shaking |
+| **Code Editor** | Monaco Editor | VS Code-grade request editing |
+| **Crypto** | node-forge | TLS cert generation, CA management |
+| **Packaging** | electron-builder | NSIS (Win), DMG (Mac), AppImage (Linux) |
+| **JS Rendering** | Electron BrowserWindow | Built-in Chromium, zero extra download |
+
+</div>
+
+<br/>
+
+---
+
+<br/>
+
+## 📁 Project Structure
 
 ```
 hexforge/
 ├── src/
-│   ├── main/           # Electron main process — engines, IPC, database
-│   ├── preload/        # Context bridge — secure API surface
-│   ├── renderer/       # React UI — pages, components, stores
+│   ├── main/                    # Electron main process
+│   │   ├── engines/             # 20 backend engines
+│   │   │   ├── proxy-engine.ts          # HTTP/HTTPS MITM proxy
+│   │   │   ├── scanner-engine.ts        # Vulnerability scanner
+│   │   │   ├── intruder-engine.ts       # Payload fuzzer (4 attack types)
+│   │   │   ├── crawler-engine.ts        # Static + JS-aware crawler
+│   │   │   ├── browser-renderer.ts      # Chromium JS rendering engine
+│   │   │   ├── xsstrike-engine.ts       # XSS detection engine
+│   │   │   ├── collaborator-engine.ts   # OOB interaction server
+│   │   │   ├── ai-detect-engine.ts      # AI agent/model auto-detection
+│   │   │   ├── cert-manager.ts          # TLS CA + cert generation
+│   │   │   └── ...                      # 11 more engines
+│   │   ├── database/            # SQLite schema + migrations
+│   │   ├── ipc/                 # IPC handler registration
+│   │   └── services/            # Project + settings services
+│   ├── preload/                 # Secure context bridge (60+ API methods)
+│   ├── renderer/                # React frontend
 │   │   ├── components/
-│   │   │   ├── layout/     # Sidebar, Header, StatusBar, AI Panel
-│   │   │   └── pages/      # 38 feature pages
-│   │   ├── stores/         # Zustand state stores
-│   │   └── data/           # Cheatsheet payloads
-│   └── shared/         # Types and constants shared across processes
-├── resources/          # Build resources and icons
-└── screenshots/        # Application screenshots
+│   │   │   ├── layout/          # Sidebar, Header, StatusBar, AI Panel, Session Dialog
+│   │   │   ├── pages/           # 38 feature pages
+│   │   │   └── ui/              # Shared components
+│   │   ├── stores/              # Zustand state management
+│   │   └── data/                # Cheatsheets + payload databases
+│   └── shared/                  # Types shared across processes
+├── screenshots/                 # App screenshots
+├── install.sh                   # Linux one-line installer
+├── install.ps1                  # Windows installer/builder
+└── electron-builder.yml         # Packaging configuration
 ```
 
 <br/>
 
-## Keyboard Shortcuts
-
-| Shortcut | Action |
-|---|---|
-| `Ctrl+K` | Command palette / search |
-| `Ctrl+I` | Toggle proxy intercept |
-| `Ctrl+R` | Send to repeater |
-| `Ctrl+Shift+I` | Open DevTools |
+---
 
 <br/>
 
-## License
+## ⌨️ Keyboard Shortcuts
+
+| Shortcut | Action |
+|:---|:---|
+| `Ctrl+K` | Command palette / quick search |
+| `Ctrl+I` | Toggle proxy intercept on/off |
+| `Ctrl+R` | Send selected request to repeater |
+| `Ctrl+Shift+I` | Open DevTools |
+| `Ctrl+,` | Open settings |
+
+<br/>
+
+---
+
+<br/>
+
+## 🔒 Security Model
+
+HexForge is a security tool that handles sensitive data. The architecture enforces defense-in-depth:
+
+| Layer | Protection |
+|:---|:---|
+| **Process Isolation** | Context isolation + sandbox on all renderer windows |
+| **API Surface** | Zero Node.js APIs exposed to browser context |
+| **Content Security** | Strict CSP headers on all pages |
+| **Scope Enforcement** | Active scanning requires explicit target scope |
+| **Key Storage** | Certificate keys in user data dir, never in renderer |
+| **Session Safety** | WAL mode prevents data corruption on crash |
+
+> ⚠️ **Active scanning sends test payloads to targets. Only use on systems you are authorized to test.**
+
+<br/>
+
+---
+
+<br/>
+
+## 🛣️ Roadmap
+
+- [ ] Expand scanner to 200+ detection rules
+- [ ] Authentication/macro system for logged-in testing
+- [ ] Plugin extension API
+- [ ] Automated test suite
+- [ ] Report PDF export with templates
+- [ ] Code signing for Windows/macOS installers
+- [ ] Collaborative multi-user mode
+
+<br/>
+
+---
+
+<br/>
+
+## 📄 License
 
 MIT — see [LICENSE](LICENSE) for details.
 
@@ -272,5 +392,15 @@ MIT — see [LICENSE](LICENSE) for details.
 ---
 
 <div align="center">
-<sub>Built for security professionals who value privacy and control.</sub>
+
+<br/>
+
+**Built for security professionals who value privacy and control.**
+
+<sub>No telemetry. No cloud. No tracking. Your data stays on your machine.</sub>
+
+<br/>
+
+<img src="src/renderer/assets/logo.svg" width="40" alt="HexForge" />
+
 </div>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="hex-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#7c3aed;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f43f5e;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="inner-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06b6d4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="inner-glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer hexagon -->
+  <polygon
+    points="256,32 456,144 456,368 256,480 56,368 56,144"
+    fill="none"
+    stroke="url(#hex-gradient)"
+    stroke-width="6"
+    filter="url(#glow)"
+  />
+
+  <!-- Inner hexagon -->
+  <polygon
+    points="256,80 416,168 416,344 256,432 96,344 96,168"
+    fill="rgba(124,58,237,0.08)"
+    stroke="url(#inner-gradient)"
+    stroke-width="3"
+    opacity="0.7"
+  />
+
+  <!-- Forge anvil / shield shape in center -->
+  <path
+    d="M256 140 L340 190 L340 310 L256 370 L172 310 L172 190 Z"
+    fill="rgba(0,212,255,0.06)"
+    stroke="url(#hex-gradient)"
+    stroke-width="4"
+    filter="url(#inner-glow)"
+  />
+
+  <!-- H letter stylized -->
+  <g filter="url(#inner-glow)">
+    <!-- Left vertical of H -->
+    <rect x="200" y="195" width="16" height="120" rx="3" fill="url(#hex-gradient)" />
+    <!-- Right vertical of H -->
+    <rect x="296" y="195" width="16" height="120" rx="3" fill="url(#hex-gradient)" />
+    <!-- Horizontal bar of H -->
+    <rect x="200" y="247" width="112" height="16" rx="3" fill="url(#hex-gradient)" />
+  </g>
+
+  <!-- Binary decoration dots -->
+  <circle cx="150" cy="256" r="4" fill="#00d4ff" opacity="0.5"/>
+  <circle cx="362" cy="256" r="4" fill="#f43f5e" opacity="0.5"/>
+  <circle cx="256" cy="120" r="4" fill="#7c3aed" opacity="0.5"/>
+  <circle cx="256" cy="392" r="4" fill="#7c3aed" opacity="0.5"/>
+
+  <!-- Corner accent lines -->
+  <line x1="100" y1="150" x2="130" y2="150" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+  <line x1="100" y1="150" x2="100" y2="180" stroke="#00d4ff" stroke-width="2" opacity="0.4"/>
+  <line x1="412" y1="362" x2="382" y2="362" stroke="#f43f5e" stroke-width="2" opacity="0.4"/>
+  <line x1="412" y1="362" x2="412" y2="332" stroke="#f43f5e" stroke-width="2" opacity="0.4"/>
+</svg>

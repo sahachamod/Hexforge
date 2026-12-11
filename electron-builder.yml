@@ -1,0 +1,42 @@
+appId: com.omega.security
+productName: OMEGA
+directories:
+  buildResources: resources
+  output: release
+files:
+  - dist/**/*
+  - "!node_modules/**/*"
+extraResources:
+  - from: resources/
+    to: resources/
+    filter:
+      - "**/*"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  icon: resources/icon.png
+  category: public.app-category.developer-tools
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: resources/icon.png
+  category: Development
+  maintainer: OMEGA Security

@@ -14,6 +14,7 @@ import { registerWebSocketHandlers } from '../engines/websocket-engine'
 import { registerMatchReplaceHandlers } from '../engines/match-replace-engine'
 import { registerCollaboratorHandlers } from '../engines/collaborator-engine'
 import { registerAIHandlers } from '../engines/ai-engine'
+import { registerAIDetectHandlers } from '../engines/ai-detect-engine'
 
 let mainWindow: BrowserWindow | null = null
 
@@ -43,7 +44,8 @@ export function registerAllEngineHandlers(win: BrowserWindow): void {
     ['reports', () => registerReportHandlers()],
     ['sequencer', () => registerSequencerHandlers()],
     ['session', () => registerSessionHandlers()],
-    ['ai', () => registerAIHandlers(() => mainWindow)]
+    ['ai', () => registerAIHandlers(() => mainWindow)],
+    ['ai-detect', () => registerAIDetectHandlers()]
   ]
 
   for (const [name, register] of handlers) {

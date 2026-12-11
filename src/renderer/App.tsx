@@ -3,6 +3,7 @@ import { Sidebar } from './components/layout/Sidebar'
 import { Header } from './components/layout/Header'
 import { StatusBar } from './components/layout/StatusBar'
 import { AIChatPanel } from './components/layout/AIChatPanel'
+import { SessionRestoreDialog } from './components/layout/SessionRestoreDialog'
 import { CurrentPage } from './AppRouter'
 import { useAppStore } from './stores/app-store'
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts'
@@ -45,6 +46,7 @@ export default function App() {
         </div>
       </div>
       <StatusBar />
+      <SessionRestoreDialog />
     </div>
   )
 }

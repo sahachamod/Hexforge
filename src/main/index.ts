@@ -1,6 +1,6 @@
-import { app, BrowserWindow, Menu } from 'electron'
+import { app, BrowserWindow, Menu, ipcMain } from 'electron'
 import { join } from 'path'
-import { initDatabase, closeDatabase } from './database'
+import { initDatabase, closeDatabase, hasPreviousSession, wipePreviousSession, getSessionStats } from './database'
 import { registerIpcHandlers } from './ipc'
 import { registerAllEngineHandlers, shutdownAllEngines } from './engines/engine-manager'
 
@@ -97,25 +97,66 @@ function buildMenu(): void {
 }
 
 app.whenReady().then(() => {
-  initDatabase()
+  // Session persistence handlers — registered before DB init
+  ipcMain.handle('session:check-previous', async () => {
+    try {
+      const hasData = hasPreviousSession()
+      if (hasData) {
+        const stats = getSessionStats()
+        return { success: true, data: { hasPrevious: true, ...stats } }
+      }
+      return { success: true, data: { hasPrevious: false } }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('session:resume-previous', async () => {
+    try {
+      initDatabase()
+      return { success: true }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  ipcMain.handle('session:start-fresh', async () => {
+    try {
+      wipePreviousSession()
+      initDatabase()
+      return { success: true }
+    } catch (err: any) {
+      return { success: false, error: err.message }
+    }
+  })
+
+  // Check for previous session before initializing DB
+  const previousSessionExists = hasPreviousSession()
+
+  if (!previousSessionExists) {
+    initDatabase()
+  }
+
   registerIpcHandlers()
   createWindow()
 
   if (mainWindow) {
     registerAllEngineHandlers(mainWindow)
 
-    // Open DevTools in dev mode for debugging
     if (process.env.ELECTRON_RENDERER_URL) {
       mainWindow.webContents.openDevTools({ mode: 'detach' })
     }
 
-    // Auto-start proxy after renderer loads
     mainWindow.webContents.on('did-finish-load', () => {
-      setTimeout(() => {
-        mainWindow?.webContents.executeJavaScript(
-          `window.omega.proxy.start().catch(() => {})`
-        ).catch(() => {})
-      }, 1500)
+      if (previousSessionExists) {
+        mainWindow?.webContents.send('session:previous-found', getSessionStats())
+      } else {
+        setTimeout(() => {
+          mainWindow?.webContents.executeJavaScript(
+            `window.omega.proxy.start().catch(() => {})`
+          ).catch(() => {})
+        }, 1500)
+      }
     })
   }
 

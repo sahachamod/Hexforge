@@ -248,6 +248,26 @@ const api = {
       ipcRenderer.invoke('session:token-predict', params),
   },
 
+  // Session Persistence
+  sessionPersist: {
+    checkPrevious: (): Promise<IpcResponse<unknown>> =>
+      ipcRenderer.invoke('session:check-previous'),
+    resumePrevious: (): Promise<IpcResponse<unknown>> =>
+      ipcRenderer.invoke('session:resume-previous'),
+    startFresh: (): Promise<IpcResponse<unknown>> =>
+      ipcRenderer.invoke('session:start-fresh'),
+  },
+
+  // AI Agent Detection
+  aiDetect: {
+    scanAgents: (): Promise<IpcResponse<unknown>> =>
+      ipcRenderer.invoke('ai:detect-agents'),
+    detectApiKeys: (): Promise<IpcResponse<unknown>> =>
+      ipcRenderer.invoke('ai:detect-api-keys'),
+    detectModels: (agentId: string): Promise<IpcResponse<unknown>> =>
+      ipcRenderer.invoke('ai:detect-models', agentId),
+  },
+
   // AI Assistant (uses local Claude CLI — no API key needed)
   ai: {
     status: (): Promise<IpcResponse<unknown>> =>
@@ -293,7 +313,7 @@ const api = {
 
   // Events
   on: (channel: string, callback: (...args: unknown[]) => void): (() => void) => {
-    if (!channel.startsWith('event:') && !channel.startsWith('xsstrike:') && !channel.startsWith('collaborator:') && !channel.startsWith('websocket:') && !channel.startsWith('sequencer:') && !channel.startsWith('ai:')) {
+    if (!channel.startsWith('event:') && !channel.startsWith('xsstrike:') && !channel.startsWith('collaborator:') && !channel.startsWith('websocket:') && !channel.startsWith('sequencer:') && !channel.startsWith('ai:') && !channel.startsWith('session:')) {
       console.warn(`Blocked event subscription to: ${channel}`)
       return () => {}
     }

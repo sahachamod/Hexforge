@@ -1,5 +1,6 @@
 import { app } from 'electron'
 import { join } from 'path'
+import { existsSync, unlinkSync, statSync } from 'fs'
 
 let sqlite: any = null
 
@@ -7,13 +8,65 @@ export function getDbPath(): string {
   return join(app.getPath('userData'), 'omega.db')
 }
 
+export function hasPreviousSession(): boolean {
+  const dbPath = getDbPath()
+  if (!existsSync(dbPath)) return false
+  try {
+    const stat = statSync(dbPath)
+    if (stat.size < 8192) return false
+    const Database = (globalThis as any).__non_webpack_require__
+      ? (globalThis as any).__non_webpack_require__('better-sqlite3')
+      : require('better-sqlite3')
+    const tmpDb = new Database(dbPath, { readonly: true })
+    try {
+      const row = tmpDb.prepare('SELECT COUNT(*) as count FROM http_transactions').get() as any
+      return row && row.count > 0
+    } finally {
+      tmpDb.close()
+    }
+  } catch {
+    return false
+  }
+}
+
+export function wipePreviousSession(): void {
+  const dbPath = getDbPath()
+  if (sqlite) {
+    sqlite.close()
+    sqlite = null
+  }
+  for (const suffix of ['', '-wal', '-shm', '-journal']) {
+    const p = dbPath + suffix
+    try { if (existsSync(p)) unlinkSync(p) } catch {}
+  }
+}
+
+export function getSessionStats(): { projects: number; requests: number; findings: number; lastActivity: string | null } {
+  const dbPath = getDbPath()
+  try {
+    const Database = (globalThis as any).__non_webpack_require__
+      ? (globalThis as any).__non_webpack_require__('better-sqlite3')
+      : require('better-sqlite3')
+    const tmpDb = new Database(dbPath, { readonly: true })
+    try {
+      const projects = (tmpDb.prepare('SELECT COUNT(*) as c FROM projects').get() as any)?.c || 0
+      const requests = (tmpDb.prepare('SELECT COUNT(*) as c FROM http_transactions').get() as any)?.c || 0
+      const findings = (tmpDb.prepare('SELECT COUNT(*) as c FROM findings').get() as any)?.c || 0
+      const lastRow = tmpDb.prepare('SELECT MAX(timestamp) as ts FROM http_transactions').get() as any
+      return { projects, requests, findings, lastActivity: lastRow?.ts || null }
+    } finally {
+      tmpDb.close()
+    }
+  } catch {
+    return { projects: 0, requests: 0, findings: 0, lastActivity: null }
+  }
+}
+
 export function initDatabase(): void {
   if (sqlite) return
 
   const dbPath = getDbPath()
 
-  // Use native require to load better-sqlite3 (native addon)
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
   const Database = (globalThis as any).__non_webpack_require__
     ? (globalThis as any).__non_webpack_require__('better-sqlite3')
     : require('better-sqlite3')

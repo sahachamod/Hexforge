@@ -4,6 +4,7 @@ import http from 'http'
 import https from 'https'
 import { URL } from 'url'
 import { db } from '../database'
+import { BrowserRenderer, type RenderResult, type BrowserRendererConfig } from './browser-renderer'
 
 export interface CrawlConfig {
   id: string
@@ -16,6 +17,8 @@ export interface CrawlConfig {
   includeHosts: string[]
   excludePaths: string[]
   followRedirects: boolean
+  jsRendering?: boolean
+  jsRenderConfig?: Partial<BrowserRendererConfig>
 }
 
 export interface CrawlStatus {
@@ -44,6 +47,7 @@ export class CrawlerEngine extends EventEmitter {
   private activeRequests = 0
   private discoveredParams = new Set<string>()
   private discoveredForms = 0
+  private browserRenderer: BrowserRenderer | null = null
 
   startCrawl(config: CrawlConfig): string {
     if (this.config) {
@@ -68,6 +72,24 @@ export class CrawlerEngine extends EventEmitter {
       paramsFound: 0,
       startedAt: new Date().toISOString(),
       elapsedMs: 0
+    }
+
+    if (config.jsRendering) {
+      this.browserRenderer = new BrowserRenderer({
+        maxConcurrency: Math.min(config.concurrency, 3),
+        pageTimeout: 30000,
+        waitAfterLoad: 2000,
+        interceptAjax: true,
+        executeScripts: true,
+        captureDynamicRoutes: true,
+        ...config.jsRenderConfig
+      })
+      this.browserRenderer.on('rendered', (info) => {
+        this.emit('js-render', info)
+      })
+      this.browserRenderer.on('ajax', (info) => {
+        this.emit('ajax-discovered', info)
+      })
     }
 
     this.queue.push({ url: config.seedUrl, depth: 0, source: 'seed' })
@@ -137,6 +159,10 @@ export class CrawlerEngine extends EventEmitter {
       })
     }
 
+    if (this.browserRenderer) {
+      await this.browserRenderer.destroy()
+      this.browserRenderer = null
+    }
     this.config = null
   }
 
@@ -144,53 +170,117 @@ export class CrawlerEngine extends EventEmitter {
     const config = this.config!
 
     try {
-      const { statusCode, headers, body, duration } = await this.fetchUrl(item.url)
+      if (this.browserRenderer) {
+        await this.crawlUrlWithRenderer(item)
+      } else {
+        await this.crawlUrlStatic(item)
+      }
+    } catch {
+      // request failed, continue
+    }
+  }
 
-      this.status!.urlsCrawled++
+  private async crawlUrlWithRenderer(item: DiscoveredUrl): Promise<void> {
+    const config = this.config!
 
-      this.saveTransaction(config.projectId, item.url, statusCode, headers, body, duration)
+    const result: RenderResult = await this.browserRenderer!.renderPage(item.url)
+    this.status!.urlsCrawled++
 
-      if (config.followRedirects && headers['location'] && statusCode >= 300 && statusCode < 400) {
-        const redirectUrl = this.resolveUrl(item.url, headers['location'])
-        if (redirectUrl) {
-          this.queue.push({ url: redirectUrl, depth: item.depth, source: item.url })
+    const statusCode = result.errors.length > 0 ? 0 : 200
+    this.saveTransaction(config.projectId, result.finalUrl, statusCode, {}, result.html, result.timings.totalMs)
+
+    // Links from rendered DOM — includes SPA routes, lazy-loaded content, JS-generated links
+    for (const link of result.links) {
+      const normalized = this.normalizeUrl(link)
+      if (normalized && !this.visited.has(normalized) && this.isInScope(normalized)) {
+        this.queue.push({ url: normalized, depth: item.depth + 1, source: item.url })
+        this.status!.urlsDiscovered++
+      }
+    }
+
+    // Forms from rendered DOM — includes JS-injected forms, CSRF tokens, hidden fields
+    this.discoveredForms += result.forms.length
+    this.status!.formsFound = this.discoveredForms
+    for (const form of result.forms) {
+      for (const param of form.params) {
+        this.discoveredParams.add(`${form.action}:${param.name}`)
+      }
+    }
+
+    // AJAX/fetch endpoints captured by request interception
+    for (const ajax of result.ajaxRequests) {
+      const normalized = this.normalizeUrl(ajax.url)
+      if (normalized && !this.visited.has(normalized) && this.isInScope(normalized)) {
+        this.queue.push({ url: normalized, depth: item.depth + 1, source: `${item.url} [${ajax.type}]` })
+        this.status!.urlsDiscovered++
+      }
+    }
+
+    const urlParams = this.extractUrlParams(item.url)
+    for (const p of urlParams) {
+      this.discoveredParams.add(`${item.url}:${p}`)
+    }
+    this.status!.paramsFound = this.discoveredParams.size
+
+    this.emit('url', {
+      url: item.url,
+      finalUrl: result.finalUrl,
+      statusCode,
+      depth: item.depth,
+      jsRendered: true,
+      linksFound: result.links.length,
+      formsFound: result.forms.length,
+      ajaxCaptured: result.ajaxRequests.length,
+      scriptsFound: result.scripts.length
+    })
+  }
+
+  private async crawlUrlStatic(item: DiscoveredUrl): Promise<void> {
+    const config = this.config!
+
+    const { statusCode, headers, body, duration } = await this.fetchUrl(item.url)
+
+    this.status!.urlsCrawled++
+
+    this.saveTransaction(config.projectId, item.url, statusCode, headers, body, duration)
+
+    if (config.followRedirects && headers['location'] && statusCode >= 300 && statusCode < 400) {
+      const redirectUrl = this.resolveUrl(item.url, headers['location'])
+      if (redirectUrl) {
+        this.queue.push({ url: redirectUrl, depth: item.depth, source: item.url })
+        this.status!.urlsDiscovered++
+      }
+    }
+
+    const contentType = headers['content-type'] || ''
+    if (contentType.includes('text/html') || contentType.includes('application/xhtml')) {
+      const links = this.extractLinks(item.url, body)
+      for (const link of links) {
+        if (!this.visited.has(link)) {
+          this.queue.push({ url: link, depth: item.depth + 1, source: item.url })
           this.status!.urlsDiscovered++
         }
       }
 
-      const contentType = headers['content-type'] || ''
-      if (contentType.includes('text/html') || contentType.includes('application/xhtml')) {
-        const links = this.extractLinks(item.url, body)
-        for (const link of links) {
-          if (!this.visited.has(link)) {
-            this.queue.push({ url: link, depth: item.depth + 1, source: item.url })
-            this.status!.urlsDiscovered++
-          }
+      const forms = this.extractForms(item.url, body)
+      this.discoveredForms += forms.length
+      this.status!.formsFound = this.discoveredForms
+
+      for (const form of forms) {
+        for (const param of form.params) {
+          this.discoveredParams.add(`${form.action}:${param}`)
         }
-
-        const forms = this.extractForms(item.url, body)
-        this.discoveredForms += forms.length
-        this.status!.formsFound = this.discoveredForms
-
-        for (const form of forms) {
-          for (const param of form.params) {
-            this.discoveredParams.add(`${form.action}:${param}`)
-          }
-        }
-        this.status!.paramsFound = this.discoveredParams.size
-      }
-
-      const urlParams = this.extractUrlParams(item.url)
-      for (const p of urlParams) {
-        this.discoveredParams.add(`${item.url}:${p}`)
       }
       this.status!.paramsFound = this.discoveredParams.size
-
-      this.emit('url', { url: item.url, statusCode, depth: item.depth })
-
-    } catch {
-      // request failed, continue
     }
+
+    const urlParams = this.extractUrlParams(item.url)
+    for (const p of urlParams) {
+      this.discoveredParams.add(`${item.url}:${p}`)
+    }
+    this.status!.paramsFound = this.discoveredParams.size
+
+    this.emit('url', { url: item.url, statusCode, depth: item.depth, jsRendered: false })
   }
 
   private fetchUrl(urlStr: string): Promise<{

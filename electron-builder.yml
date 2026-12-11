@@ -1,26 +1,37 @@
-appId: com.omega.security
-productName: OMEGA
+appId: com.hexforge.security
+productName: HexForge
 directories:
   buildResources: resources
-  output: release
+  output: dist
 files:
-  - dist/**/*
-  - "!node_modules/**/*"
+  - out/**/*
+  - node_modules/**/*
+  - package.json
 extraResources:
   - from: resources/
     to: resources/
     filter:
       - "**/*"
+asar: true
 win:
   target:
     - target: nsis
       arch:
         - x64
   icon: resources/icon.png
+  artifactName: HexForge-Setup-${version}.${ext}
 nsis:
   oneClick: false
+  perMachine: true
   allowToChangeInstallationDirectory: true
   deleteAppDataOnUninstall: false
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  installerHeaderIcon: resources/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: HexForge
+  license: LICENSE
 mac:
   target:
     - target: dmg
@@ -29,6 +40,7 @@ mac:
         - arm64
   icon: resources/icon.png
   category: public.app-category.developer-tools
+  artifactName: HexForge-${version}-${arch}.${ext}
 linux:
   target:
     - target: AppImage
@@ -39,4 +51,9 @@ linux:
         - x64
   icon: resources/icon.png
   category: Development
-  maintainer: OMEGA Security
+  maintainer: HexForge Security
+  artifactName: HexForge-${version}-${arch}.${ext}
+  desktop:
+    Name: HexForge
+    Comment: Web Application Penetration Testing Suite
+    Categories: Development;Security;Network;
